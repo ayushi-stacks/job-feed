@@ -6,4 +6,4 @@
 6. **Added:** `search()` in `feed.py` and `GET /jobs?city=&q=&fresher_only=` (FastAPI), newest first, 422 on bad input; 22 new tests.
 7. **Threw away:** dropping "Senior ..." titles marked "Fresher" (17 in the feed): looks like bad data, but the spec judges by experience, not title.
 8. **Threw away:** pagination, and a zero-dependency `http.server` version (FastAPI gave input checks and `/docs` for free). Kept "navi mumbai" -> "Mumbai" as given, though it is a separate city.
-9. **Not done:** see README "Deployment" for the live URL status.
+9. **Live:** https://job-feed-api-esmj.onrender.com/jobs?city=Pune&q=analyst (Render free plan: first request after idling can take ~1 min). **Not done:** auth, rate limiting.

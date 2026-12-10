@@ -6,6 +6,8 @@ and `jobfeed/api.py` serves it over HTTP as `GET /jobs?city=Pune&q=analyst`.
 
 - Task brief: [`ISSUE.md`](ISSUE.md)
 - What broke, what changed, what I threw away: [`NOTES.md`](NOTES.md)
+- Live API: <https://job-feed-api-esmj.onrender.com/jobs?city=Pune&q=analyst>
+  (free plan: the first request after idling can take about a minute)
 
 ## Quick start
 
@@ -164,7 +166,9 @@ Checked on Python 3.12 (all 25 pass) and on Python 3.9 with only pytest installe
 pick this repo. Build: `pip install -r requirements.txt`. Start:
 `uvicorn jobfeed.api:app --host 0.0.0.0 --port $PORT`. Health check: `/health`.
 
-Live URL: not deployed yet. Free Render services sleep when idle, so the first request can take about a minute.
+**Live:** <https://job-feed-api-esmj.onrender.com/jobs?city=Pune&q=analyst>
+(docs: <https://job-feed-api-esmj.onrender.com/docs>, health: <https://job-feed-api-esmj.onrender.com/health>).
+It runs on Render's free plan, which sleeps when idle, so the first request after a quiet spell can take about a minute.
 
 ## Limits
 
