@@ -72,3 +72,27 @@ def clean_feed(jobs):
 
 def fresher_feed(jobs):
     return [j for j in clean_feed(jobs) if is_fresher(j)]
+
+def _posted(job):
+    """posted_on as a date for sorting; missing or malformed dates sort last."""
+    try:
+        return date.fromisoformat(str(job.get("posted_on")).strip())
+    except ValueError:
+        return date.min
+
+def search(jobs, city=None, role_contains=None, fresher_only=True):
+    """Filter the cleaned feed and return it newest first.
+
+    city: matched after normalising both sides ("bangalore" finds "Bengaluru").
+    role_contains: case-insensitive substring of the job title.
+    fresher_only: True = only posts accepting 0-1 years; False = every post.
+    Empty or blank filters are ignored. Posts with the same date keep feed order.
+    """
+    results = fresher_feed(jobs) if fresher_only else clean_feed(jobs)
+    if _squash(city):
+        wanted = normalize_city(city)
+        results = [j for j in results if j["city"] == wanted]
+    if _squash(role_contains):
+        needle = _squash(role_contains).lower()
+        results = [j for j in results if needle in _squash(j.get("title")).lower()]
+    return sorted(results, key=_posted, reverse=True)
