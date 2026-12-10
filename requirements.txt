@@ -1,0 +1,3 @@
+# Runtime: only the HTTP layer needs packages; jobfeed/feed.py is standard library only.
+fastapi>=0.110,<1
+uvicorn[standard]>=0.29
